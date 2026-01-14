@@ -1,0 +1,13 @@
+{
+    "input_path": "input",
+    "output_path": "output",
+    "vendedor_erro": 10,
+    "vendedor_fixo": 7,
+    "valor_fixo": 70.0,
+    "database": {
+        "driver": "ODBC Driver 17 for SQL Server",
+        "server": "(localdb)\\MSSQLLocalDB",
+        "database": "ecommerce",
+        "trusted_connection": "yes"
+    }
+}

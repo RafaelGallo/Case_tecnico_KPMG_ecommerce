@@ -1,0 +1,16 @@
+{
+  "name": "KPMG Theme",
+  "dataColors": [
+    "#00338D",
+    "#0091DA",
+    "#005EB8",
+    "#00A3A1",
+    "#43B02A",
+    "#EAAA00",
+    "#6D2077",
+    "#C8102E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#000000",
+  "tableAccent": "#00338D"
+}

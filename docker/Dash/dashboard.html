@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard KPMG E-commerce</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { 
+            color: white; 
+            text-align: center; 
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 {
+            color: #667eea;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .card .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover { background: #f5f5f5; }
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: white;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Dashboard KPMG E-commerce</h1>
+        
+        <div id="loading" class="loading">Carregando dados...</div>
+        
+        <div id="content" style="display: none;">
+            <div class="cards">
+                <div class="card">
+                    <h3>Total de Vendas</h3>
+                    <div class="value" id="totalVendas">-</div>
+                </div>
+                <div class="card">
+                    <h3>Faturamento Total</h3>
+                    <div class="value" id="valorTotal">-</div>
+                </div>
+                <div class="card">
+                    <h3>Ticket Médio</h3>
+                    <div class="value" id="ticketMedio">-</div>
+                </div>
+                <div class="card">
+                    <h3>Total Clientes</h3>
+                    <div class="value" id="totalClientes">-</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h2 style="margin-bottom: 15px;">🏆 Top 5 Vendedores</h2>
+                <table id="topVendedores">
+                    <thead>
+                        <tr>
+                            <th>Vendedor</th>
+                            <th>Vendas</th>
+                            <th>Faturamento</th>
+                            <th>Ticket Médio</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="table-container">
+                <h2 style="margin-bottom: 15px;">📦 Top 5 Produtos</h2>
+                <table id="topProdutos">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Vendas</th>
+                            <th>Faturamento</th>
+                            <th>Ticket Médio</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        async function carregarDados() {
+            try {
+                // Estatísticas
+                const statsRes = await fetch(`${API_URL}/estatisticas`);
+                const stats = await statsRes.json();
+
+                document.getElementById('totalVendas').textContent = stats.total_vendas;
+                document.getElementById('valorTotal').textContent = 
+                    'R$ ' + stats.valor_total.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+                document.getElementById('ticketMedio').textContent = 
+                    'R$ ' + stats.ticket_medio.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+                document.getElementById('totalClientes').textContent = stats.total_clientes;
+
+                // Top Vendedores
+                const vendRes = await fetch(`${API_URL}/top/vendedores?limit=5`);
+                const vendedores = await vendRes.json();
+                
+                const tbodyVend = document.querySelector('#topVendedores tbody');
+                tbodyVend.innerHTML = vendedores.data.map(v => `
+                    <tr>
+                        <td>${v.nomevendedor}</td>
+                        <td>${v.qtdvendas}</td>
+                        <td>R$ ${v.valortotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                        <td>R$ ${v.ticketmedio.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                    </tr>
+                `).join('');
+
+                // Top Produtos
+                const prodRes = await fetch(`${API_URL}/top/produtos?limit=5`);
+                const produtos = await prodRes.json();
+                
+                const tbodyProd = document.querySelector('#topProdutos tbody');
+                tbodyProd.innerHTML = produtos.data.map(p => `
+                    <tr>
+                        <td>${p.descproduto}</td>
+                        <td>${p.qtdvendas}</td>
+                        <td>R$ ${p.valortotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                        <td>R$ ${p.ticketmedio.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                    </tr>
+                `).join('');
+
+                // Mostrar conteúdo
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+
+            } catch (error) {
+                document.getElementById('loading').textContent = 
+                    '❌ Erro ao carregar dados. Verifique se a API está rodando.';
+                console.error('Erro:', error);
+            }
+        }
+
+        carregarDados();
+        setInterval(carregarDados, 30000); // Atualizar a cada 30 segundos
+    </script>
+</body>
+</html>

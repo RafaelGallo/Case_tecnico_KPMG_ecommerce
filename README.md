@@ -28,10 +28,6 @@
   <img src="https://github.com/RafaelGallo/ecommerce_case/blob/main/img/002.jpg?raw=true" width="1000">
 </p>
 
-> **Solução completa de ETL, Business Intelligence e Machine Learning para E-commerce**
-
-Projeto end-to-end desenvolvido como case técnico para a KPMG, demonstrando competências em Engenharia de Dados, Análise de Negócios e Ciência de Dados.
-
 ## Índice
 
 - [Visão Geral](#-visão-geral)
@@ -56,13 +52,13 @@ A área de vendas de uma empresa de E-commerce recebe constantemente arquivos de
 
 # Processo detalhado
 
-# Python
+Python
 - Utilizar a ferramenta para tratar os arquivos .csv disponibilizados.
 
-# SQL Server
+SQL Server
 - Armazenar todos os dados disponibilizados em tabelas em um banco.
 
-# Power BI
+Power BI
 - Desenvolver um dashboard com os dados disponibilizados.
 
 **Python**
